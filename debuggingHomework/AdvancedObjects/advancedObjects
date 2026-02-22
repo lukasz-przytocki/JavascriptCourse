@@ -1,0 +1,78 @@
+// Adding properties to object
+
+var person = {
+
+        firstName: "Jason",
+        lastName: "Myears",
+        favColor: "Blue"
+    }
+    
+    person.age = 38
+    
+    // Deleting properties
+    
+    
+    
+    var person = {
+        firstName: "Jason",
+        lastName: "Myears",
+        myName: function() {
+            console.log(this.firstName +" " + this.lastName)
+        }
+    }
+    
+    var person = {
+        firstName: "Jason",
+        lastName: "Myears",
+        myName() {
+            console.log(this.firstName +" " + this.lastName)
+        }
+    }
+    
+    
+    // Getters and Setters
+    
+    
+    //Getter gets value as property
+    
+    var person = {
+        firstName: "Jason",
+        lastName: "Myears",
+        get myName() {
+            return this.firstName +" " + this.lastName
+        },
+        set myName(value){
+            var name = value.split(" ")
+            this.firstName = name[0]
+            this.lastName = name[1]
+        }
+    }
+    
+    //Constructors
+    
+    function Person(first, last){
+        this.firstName = first,
+        this.lastName = last,
+        this.myName = function(){
+            console.log(this.firstName + " " + this.lastName)
+        }
+    }
+    
+    var me = new Person("Lukasz", "Pr")
+    var you = new Person("Alex", "Gur")
+    
+    // Prototype
+    
+    function Person(first, last){
+        this.firstName = first,
+        this.lastName = last,
+        this.myName = function(){
+            console.log(this.firstName + " " + this.lastName)
+        }
+    }
+    
+    Person.prototype.favColor = "blue"
+    
+    Person.prototype.printColor = function(){
+        console.log(this.favColor)
+    }
